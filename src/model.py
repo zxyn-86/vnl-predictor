@@ -14,6 +14,7 @@ from sklearn.metrics import (
 from sklearn.preprocessing import StandardScaler
 
 from features import FeatureEngineer
+from evaluation import split_seasons
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -38,8 +39,7 @@ class ModelTrainer:
 		data = pd.read_csv(self.input_path)
 		data["Y/M/D"] = pd.to_datetime(data["Y/M/D"])
 
-		training_data = data[data["Y/M/D"].dt.year < 2025]
-		testing_data = data[data["Y/M/D"].dt.year == 2025]
+		training_data, testing_data = split_seasons(data)
 
 		x_train = training_data[self.feature_columns]
 		y_train = training_data["Won"]

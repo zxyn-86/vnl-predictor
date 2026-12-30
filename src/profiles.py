@@ -1,7 +1,9 @@
 import numpy as np
 import pandas as pd
+from team_names import canonical_team_name
 
 def get_team_profile(df, team):
+    team = canonical_team_name(team)
     # for custom matchups getting historical features for each team
     team_data = df[(df["Team"] == team)].sort_values(["Y/M/D", "Match_ID"])
     latest = team_data.iloc[-1]

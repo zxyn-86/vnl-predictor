@@ -2,6 +2,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from team_names import normalize_team_columns
 
 # setting up file paths for cleaned and feature engineered data
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -78,6 +79,8 @@ class FeatureEngineer:
 		"""Build all features from cleaned data."""
 		data = pd.read_csv(self.input_path)
 		data["Y/M/D"] = pd.to_datetime(data["Y/M/D"])
+		# Also normalize existing cleaned CSVs so legacy aliases cannot split history.
+		data = normalize_team_columns(data)
 		data["DIG_Error_Rate"] = np.where(
 			data["DIG_Digs"] > 0,
 			data["DIG_Errors"] / data["DIG_Digs"],
